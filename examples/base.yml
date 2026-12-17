@@ -1,0 +1,35 @@
+# Beispiel-Bausteine für Espanso.
+# Kopiere diese Datei nach %APPDATA%\espanso\match\base.yml
+# oder lege sie über die GUI neu an.
+
+matches:
+  # Kurze Signatur ohne Variablen
+  - trigger: ";sig"
+    label: "Standard-Signatur"
+    replace: |-
+      Mit freundlichen Grüßen
+      Max Mustermann
+      Musterstraße 1 · 12345 Musterstadt
+
+  # E-Mail-Adresse
+  - trigger: ";email"
+    replace: "max.mustermann@example.com"
+
+  # Aktuelles Datum (dynamisch über eine Espanso-Variable)
+  - trigger: ";datum"
+    replace: "{{date}}"
+    vars:
+      - name: date
+        type: date
+        params:
+          format: "%d.%m.%Y"
+
+  # Formularfeld: Espanso fragt beim Auslösen nach dem Namen.
+  # Espanso 2.x: Form-Variablen brauchen einen `layout`-Parameter.
+  - trigger: ";hallo"
+    replace: "Hallo {{form1.name}}, vielen Dank für deine Nachricht."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "Name: [[name]]"

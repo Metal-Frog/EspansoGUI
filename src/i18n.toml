@@ -1,0 +1,6 @@
+# Fallback-Sprache: alle Nachrichten müssen hier vorhanden sein.
+fallback_language = "de-DE"
+
+[fluent]
+assets_dir = "i18n"
+domain = "main"

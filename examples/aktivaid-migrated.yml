@@ -1,0 +1,139 @@
+# Migration aus ac'tivAid: Hotstrings.ini (Windows-1252)
+# 31 Hotstrings -> Espanso 2.x
+#
+# Hinweise zur Übersetzung:
+#   {ENTER} / `r   -> Zeilenumbruch
+#   {TAB}          -> Tab
+#   {#} {!} {+} `:  -> literale Zeichen # ! + :
+#   :*: (AHK "sofort") -> Espanso löst weiterhin nach Leertaste/Zeichen aus
+#   #heute / #morgen   -> Espanso date-Variable (offset 86400 = 1 Tag)
+#   Präfix-Konflikte (#m vs #mfg usw.) -> right_word: true auf dem Kurztrigger
+
+matches:
+  - trigger: "#adr"
+    replace: |-
+      Ringstr. 38c
+      64380 Roßdorf
+
+  - trigger: "#bankvb"
+    replace: |-
+      Thomas Ferdinand
+      IBAN DE32 1203 0000 0001 8921 24
+      BIC: BYLADEM1001
+      Deutsche Kreditbank Berlin
+
+  - trigger: "#bm"
+    replace: "thomas.ferdinand@bistum-mainz.de"
+
+  - trigger: "#dgt"
+    replace: "Danke & Gruß, Tom"
+    # Präfix von #dgtf: nur am Wortende auslösen
+    right_word: true
+
+  - trigger: "#dgtf"
+    replace: |-
+      Danke & Gruß,
+      Thomas Ferdinand
+
+  - trigger: "#di"
+    replace: "Dipl.-Inform. Thomas Ferdinand"
+
+  - trigger: "#erl"
+    replace: |
+      Erledigt!
+
+  - trigger: "#fm"
+    replace: "metal-frog\t#freemail#\n"
+
+  - trigger: "#gt"
+    replace: "Gruß, Tom"
+
+  - trigger: "#hb"
+    replace: "Häbbi Bärsday. Feier schön!"
+
+  - trigger: "#heute"
+    replace: "{{heute}}"
+    vars:
+      - name: heute
+        type: date
+        params:
+          format: "%d.%m.%Y"
+
+  - trigger: "#itf"
+    replace: "IT Beratung und Entwicklung Thomas Ferdinand"
+
+  - trigger: "#iv"
+    replace: "ferdinand\tadmin.1\n"
+
+  - trigger: "#lgt"
+    replace: "Liebe Grüße, Tom"
+    # Präfix von #lgtf
+    right_word: true
+
+  - trigger: "#lgtf"
+    replace: |-
+      Liebe Grüße,
+      Thomas Ferdinand
+
+  - trigger: "#m"
+    replace: "metal-frog@it-ferdinand.de"
+    # Wichtig: #m ist Präfix von #ma/#mbg/#me/#mfg/#mi/#morgen/#ms/#mt.
+    # Ohne right_word löst #m bereits beim Weiter tippen aus.
+    right_word: true
+
+  - trigger: "#ma"
+    replace: "metal-frog@live.de"
+
+  - trigger: "#mbg"
+    replace: |-
+      Mit besten Grüßen,
+      Thomas Ferdinand
+
+  - trigger: "#me"
+    replace: "ferdinand.ext@siemens.com"
+
+  - trigger: "#mfg"
+    replace: |-
+      Mit freundlichen Grüßen,
+      Thomas Ferdinand
+
+  - trigger: "#mi"
+    replace: "tf@it-ferdinand.de"
+
+  - trigger: "#morgen"
+    replace: "{{morgen}}"
+    vars:
+      - name: morgen
+        type: date
+        params:
+          format: "%d.%m.%Y"
+          offset: 86400
+
+  - trigger: "#ms"
+    replace: "susanne.ferdinand@web.de"
+
+  - trigger: "#mt"
+    replace: "+49 1578 7060397"
+
+  - trigger: "#pb"
+    replace: "0366035693\t1213\n"
+    # Präfix von #pb2
+    right_word: true
+
+  - trigger: "#pb2"
+    replace: "0366035693"
+
+  - trigger: "#pma"
+    replace: "metal-frog@web.de"
+
+  - trigger: "#tf"
+    replace: "Thomas Ferdinand"
+
+  - trigger: "#zz"
+    replace: "zurzeit"
+
+  - trigger: "zb"
+    replace: "zum Beispiel"
+
+  - trigger: "Zb"
+    replace: "Zum Beispiel"
